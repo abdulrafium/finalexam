@@ -1,13 +1,25 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 
 const LIGHTS = ["red", "yellow", "green"];
 
 export default function TrafficLightSimulator() {
+    const [active, setActive] = useState(0);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setActive((prev) => (prev + 1) % LIGHTS.length);
+        }, 3000);
+        return () => clearInterval(interval);
+    }, []);
+
     return (
         <div className="traffic-light-container">
             <div className="traffic-light-casing">
-                {LIGHTS.map((color) => (
-                    <div key={color} className={`light ${color}`}></div>
+                {LIGHTS.map((color, idx) => (
+                    <div
+                        key={color}
+                        className={`light ${color} ${active === idx ? "active" : ""}`}
+                    />
                 ))}
             </div>
 
